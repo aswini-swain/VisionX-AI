@@ -1,0 +1,14 @@
+# Secrets: never upload these
+.env
+.streamlit/secrets.toml
+
+# Virtual environment
+venv/
+
+# Python junk
+__pycache__/
+*.pyc
+
+# Editor / OS files
+.vscode/
+.DS_Store
