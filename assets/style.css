@@ -1,361 +1,380 @@
-/* ===== VisionX AI: Red & White Theme ===== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
-
-/* ---------- 1. Colour settings (change colours here only) ---------- */
+/* VisionX AI — monochrome foundation with a controlled signal-red accent.
+   Layout rhythm: 8 / 13 / 21 / 34 / 55 px (approximately 1.618). */
 :root {
-    --red: #e11d2e;
-    --red-dark: #b91c1c;
-    --red-light: #ff5a66;
-    --red-tint: #fff1f2;
-    --red-border: #ffd0d5;
-    --ink: #2b1115;
-    --ink-dim: #7a5a5f;
-    --white: #ffffff;
+  --bg: #090909;
+  --surface: #141414;
+  --surface-2: #1d1d1d;
+  --ink: #f7f7f7;
+  --muted: #aaa;
+  --line: #303030;
+  --red: #ed1c24;
+  --red-deep: #b5121b;
+  --red-soft: rgba(237, 28, 36, .12);
+  --white: #fff;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --shadow: 0 18px 55px rgba(0,0,0,.34);
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --body: 'DM Sans', system-ui, sans-serif;
 }
 
-/* ---------- 2. Page background: white with drifting red glows ---------- */
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+  background: var(--bg);
+  color: var(--ink);
+}
 .stApp {
-    background:
-        radial-gradient(circle at 8% 12%, rgba(225, 29, 46, 0.14), transparent 38%),
-        radial-gradient(circle at 92% 18%, rgba(255, 90, 102, 0.16), transparent 34%),
-        radial-gradient(circle at 50% 100%, rgba(225, 29, 46, 0.10), transparent 40%),
-        #fffafa;
-    background-size: 160% 160%, 160% 160%, 160% 160%, 100% 100%;
-    animation: bgDrift 20s ease-in-out infinite;
-    color: var(--ink);
-    font-family: 'Poppins', sans-serif;
+  font-family: var(--body);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(237,28,36,.17), transparent 42%),
+    var(--bg);
 }
-
-@keyframes bgDrift {
-    0%, 100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; }
-    50%      { background-position: 100% 100%, 0% 100%, 50% 0%, 0 0; }
-}
-
+[data-testid="stHeader"] { background: rgba(9,9,9,.72); }
+[data-testid="stToolbar"] { right: 1rem; }
 #MainMenu, footer { visibility: hidden; }
-[data-testid="stHeader"] { background: transparent; }
 
 .block-container {
-    max-width: 920px;
-    padding-top: 1.5rem;
-    padding-bottom: 4rem;
+  width: min(100% - 48px, 1120px);
+  max-width: 1120px;
+  padding: 42px 24px 68px;
 }
+.stApp .stMarkdown, .stApp label, .stApp p, .stApp span { color: inherit; }
+.stApp .stMarkdown p { line-height: 1.7; color: #dedede; }
+:focus-visible { outline: 2px solid var(--red) !important; outline-offset: 3px; }
 
-/* ---------- 3. Hero: bold red banner ---------- */
+/* Hero */
 .hero {
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-    padding: 3rem 1.5rem 2.6rem;
-    margin-bottom: 1.5rem;
-    border-radius: 28px;
-    color: var(--white);
-    background: linear-gradient(120deg, #b91c1c, #e11d2e, #ff4d5a, #e11d2e);
-    background-size: 300% 300%;
-    animation: bannerFlow 10s ease infinite, fadeInUp 0.9s ease both;
-    box-shadow: 0 18px 50px rgba(225, 29, 46, 0.35);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 54px 24px 48px;
+  margin: 4px 0 28px;
+  border: 1px solid #353535;
+  border-radius: 30px;
+  background:
+    linear-gradient(135deg, rgba(237,28,36,.13), transparent 48%),
+    linear-gradient(145deg, #191919, #0d0d0d 72%);
+  box-shadow: var(--shadow);
+  animation: hero-rise .75s cubic-bezier(.2,.8,.2,1) both;
 }
-
-/* Decorative circles inside the banner */
-.hero::before, .hero::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.13);
-    animation: float 6s ease-in-out infinite;
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 260px; height: 260px;
+  border: 1px solid rgba(237,28,36,.25);
+  border-radius: 50%;
+  top: -175px; right: -65px;
+  box-shadow: 0 0 0 28px rgba(237,28,36,.035), 0 0 0 58px rgba(237,28,36,.025);
+  pointer-events: none;
 }
-.hero::before { width: 260px; height: 260px; top: -90px; right: -60px; }
-.hero::after  { width: 180px; height: 180px; bottom: -70px; left: -40px; animation-delay: 1.5s; }
-
-.hero > * { position: relative; z-index: 1; }
-
 .hero-logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 84px;
-    height: 84px;
-    font-size: 2.6rem;
-    border-radius: 50%;
-    background: var(--white);
-    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.25), 0 10px 30px rgba(0, 0, 0, 0.25);
-    animation: float 4s ease-in-out infinite;
+  width: 76px; height: 76px;
+  margin: 0 auto 18px;
+  display: grid; place-items: center;
+  font-size: 1.9rem;
+  border-radius: 23px;
+  color: white;
+  background: linear-gradient(145deg, #ff343b, #a90e17);
+  box-shadow: 0 10px 34px rgba(237,28,36,.32);
+  animation: logo-pulse 3.2s ease-in-out infinite;
+}
+.hero .hero-title {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0;
+}
+.hero .hero-tagline {
+  color: #c9c9c9;
+  font-size: clamp(.98rem, 2vw, 1.12rem);
+  margin: 16px 0 18px;
+}
+.hero-by {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid #454545;
+  border-radius: 999px;
+  background: rgba(255,255,255,.045);
+  color: #f1f1f1;
+  font-size: .88rem;
+  font-weight: 600;
 }
 
-.hero-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 4.2rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin: 0.8rem 0 0;
-    color: var(--white);
-    -webkit-text-fill-color: var(--white);
-    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-}
-
-.hero-tagline {
-    display: inline-block;
-    margin-top: 0.6rem;
-    padding: 0.4rem 1.2rem;
-    font-size: 1.1rem;
-    letter-spacing: 0.04em;
-    color: var(--white);
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 999px;
-}
-
-@keyframes bannerFlow {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-12px); }
-}
-
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ---------- 4. Section titles and white cards ---------- */
+/* Section headings and cards */
 .section-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 1.8rem 0 0.8rem;
-    padding-left: 0.9rem;
-    border-left: 6px solid var(--red);
+  font-family: var(--display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  color: var(--white);
+  margin: 34px 0 16px;
 }
-
-.glass-card {
-    background: var(--white);
-    border: 1px solid var(--red-border);
-    border-top: 4px solid var(--red);
-    border-radius: 20px;
-    padding: 1.2rem 1.4rem;
-    margin: 0.5rem 0;
-    box-shadow: 0 8px 28px rgba(225, 29, 46, 0.10);
-    animation: fadeInUp 0.7s ease both;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.glass-card, .response-card, .chat-ai, [data-testid="stExpander"] {
+  background: linear-gradient(145deg, #1b1b1b, #121212);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
 }
-
-.glass-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 40px rgba(225, 29, 46, 0.22);
-}
-
-.glass-card .section-title {
-    margin-top: 0;
-    font-size: 1.1rem;
-}
-
-/* Small badges: filename, size, dimensions */
+.glass-card { padding: 26px; }
+.glass-card .section-title { margin: 0 0 16px; font-size: 1.05rem; }
 .info-chip {
-    display: inline-block;
-    padding: 0.3rem 0.85rem;
-    margin: 0.3rem 0.4rem 0 0;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--red-dark);
-    background: var(--red-tint);
-    border: 1px solid var(--red-border);
+  display: inline-block;
+  margin: 0 7px 8px 0;
+  padding: 7px 12px;
+  color: #fff;
+  background: var(--red-soft);
+  border: 1px solid rgba(237,28,36,.28);
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  word-break: break-word;
 }
 
-/* ---------- 5. Buttons (red, glowing) ---------- */
-.stButton > button {
-    width: 100%;
-    border: none !important;
-    border-radius: 14px;
-    padding: 0.75rem 1.4rem;
-    font-weight: 600;
-    font-size: 1rem;
-    background: linear-gradient(135deg, var(--red-dark), var(--red), var(--red-light)) !important;
-    box-shadow: 0 6px 20px rgba(225, 29, 46, 0.40);
-    transition: all 0.3s ease;
+/* Buttons */
+.stApp .stButton > button, .stApp .stDownloadButton > button {
+  min-height: 44px;
+  padding: 10px 16px;
+  color: var(--white);
+  background: #202020;
+  border: 1px solid #3b3b3b;
+  border-radius: var(--radius-sm);
+  font-family: var(--body);
+  font-weight: 600;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.stApp .stButton > button:hover, .stApp .stDownloadButton > button:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  background: #2a1718;
+  border-color: var(--red);
+  box-shadow: 0 8px 22px rgba(237,28,36,.16);
+}
+.stApp div[class*="st-key-example_"] button {
+  width: 100%;
+  min-height: 46px;
+  background: #171717;
+  border-color: #373737;
+  border-radius: 14px;
+  color: #eee;
+  font-size: .83rem;
+}
+.stApp div[class*="st-key-example_"] button:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+.stApp div[class*="st-key-analyze_btn"] button {
+  width: 100%;
+  min-height: 58px;
+  color: white;
+  background: linear-gradient(100deg, #b5121b, #ed1c24 55%, #ff454b);
+  border: 1px solid #ff454b;
+  border-radius: 16px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  box-shadow: 0 10px 30px rgba(237,28,36,.24);
+}
+.stApp div[class*="st-key-analyze_btn"] button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(100deg, #ed1c24, #ff454b);
+  box-shadow: 0 14px 34px rgba(237,28,36,.34);
+}
+.stApp div[class*="st-key-rotate_"] button,
+.stApp div[class*="st-key-remove_image"] button {
+  width: 100%; min-height: 40px; font-size: .82rem;
 }
 
-.stButton > button,
-.stButton > button p {
-    color: var(--white) !important;
+/* Inputs */
+.stApp [data-testid="stFileUploaderDropzone"] {
+  background: #151515;
+  border: 1.5px dashed #555;
+  border-radius: var(--radius-md);
+  padding: 26px;
+  transition: border-color .2s ease, background .2s ease;
 }
-
-.stButton > button:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 10px 32px rgba(225, 29, 46, 0.65);
+.stApp [data-testid="stFileUploaderDropzone"]:hover {
+  border-color: var(--red);
+  background: #1b1414;
 }
-
-.stButton > button:active {
-    transform: translateY(0) scale(0.98);
+.stApp [data-testid="stCameraInput"] video,
+.stApp [data-testid="stCameraInput"] img,
+.stApp [data-testid="stImage"] img {
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 35px rgba(0,0,0,.35);
 }
-
-/* Example-question buttons: white "chips" with a red outline */
-[class*="st-key-example_"] button {
-    background: var(--white) !important;
-    border: 2px solid var(--red-border) !important;
-    box-shadow: none;
-    padding: 0.5rem 0.7rem;
-    min-height: 3.2rem;
+.stApp .stTextArea div[data-baseweb="textarea"],
+.stApp .stTextInput div[data-baseweb="input"] {
+  background: #151515;
+  border: 1px solid #3b3b3b;
+  border-radius: 14px;
 }
-
-[class*="st-key-example_"] button p {
-    color: var(--red) !important;
-    font-size: 0.85rem;
-    font-weight: 500;
+.stApp .stTextArea div[data-baseweb="textarea"]:focus-within,
+.stApp .stTextInput div[data-baseweb="input"]:focus-within {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(237,28,36,.13);
 }
-
-[class*="st-key-example_"] button:hover {
-    background: var(--red-tint) !important;
-    border-color: var(--red) !important;
-    box-shadow: 0 6px 18px rgba(225, 29, 46, 0.25);
+.stApp .stTextArea textarea { color: white; background: transparent; }
+.stApp .stSelectbox div[data-baseweb="select"] > div {
+  min-height: 44px;
+  color: white;
+  background: #171717;
+  border: 1px solid #3b3b3b;
+  border-radius: 12px;
 }
-
-/* ---------- 6. File uploader and text area ---------- */
-[data-testid="stFileUploaderDropzone"] {
-    background: var(--white);
-    border: 2px dashed var(--red);
-    border-radius: 20px;
-    padding: 1.6rem;
-    color: var(--ink);
-    transition: all 0.3s ease;
+.stApp .stRadio [role="radiogroup"] { gap: 10px; }
+.stApp .stRadio label[data-baseweb="radio"] {
+  padding: 8px 13px;
+  background: #171717;
+  border: 1px solid #3b3b3b;
+  border-radius: 999px;
 }
-
-[data-testid="stFileUploaderDropzone"]:hover {
-    background: var(--red-tint);
-    box-shadow: 0 0 0 5px rgba(225, 29, 46, 0.12);
+.stApp .stRadio label[data-baseweb="radio"]:has(input:checked) {
+  background: var(--red-soft);
+  border-color: var(--red);
 }
-
-[data-testid="stFileUploaderDropzone"] button {
-    border: 2px solid var(--red);
-    border-radius: 12px;
-    color: var(--red);
-    background: var(--white);
-    font-weight: 600;
-    transition: all 0.3s ease;
+.stApp .stTabs [data-baseweb="tab-list"] {
+  gap: 10px;
+  border-bottom: 1px solid #333;
 }
-
-[data-testid="stFileUploaderDropzone"] button:hover {
-    background: var(--red);
-    color: var(--white);
+.stApp .stTabs button[data-baseweb="tab"] {
+  color: #aaa;
+  font-weight: 600;
 }
-
-[data-testid="stTextArea"] textarea {
-    background: var(--white);
-    color: var(--ink);
-    border: 2px solid var(--red-border);
-    border-radius: 14px;
-    font-size: 1rem;
-    transition: all 0.3s ease;
+.stApp .stTabs button[data-baseweb="tab"][aria-selected="true"] { color: #fff; }
+.stApp .stTabs [data-baseweb="tab-highlight"] {
+  height: 3px; background: var(--red); border-radius: 4px;
 }
+.stApp [data-testid="stExpander"] { overflow: hidden; }
+.stApp [data-testid="stExpander"] details { background: transparent; border: 0; }
+.stApp [data-testid="stCaptionContainer"] { color: #aaa; }
+.stApp [data-testid="stAlert"] { border-radius: 14px; }
 
-[data-testid="stTextArea"] textarea:focus {
-    border-color: var(--red);
-    box-shadow: 0 0 0 4px rgba(225, 29, 46, 0.18);
-}
-
-[data-testid="stImage"] img {
-    border-radius: 18px;
-    border: 4px solid var(--white);
-    box-shadow: 0 10px 34px rgba(225, 29, 46, 0.25);
-}
-
-[data-testid="stAlert"] {
-    border-radius: 14px;
-}
-
-[data-testid="stCaptionContainer"] {
-    color: var(--ink-dim);
-}
-
-/* ---------- 7. AI response card ---------- */
-.response-card {
-    background: var(--white);
-    border: 1px solid var(--red-border);
-    border-left: 8px solid var(--red);
-    border-radius: 20px;
-    padding: 1.4rem 1.7rem;
-    margin: 0.8rem 0 1.2rem;
-    line-height: 1.75;
-    color: var(--ink);
-    box-shadow: 0 12px 36px rgba(225, 29, 46, 0.16);
-    animation: fadeInUp 0.6s ease both;
-}
-
-.response-card strong { color: var(--red-dark); }
-
-/* ---------- 8. Chat bubbles ---------- */
-.chat-user, .chat-ai {
-    padding: 0.9rem 1.2rem;
-    margin: 0.6rem 0;
-    border-radius: 18px;
-    line-height: 1.65;
-    max-width: 92%;
-    animation: fadeInUp 0.5s ease both;
-}
-
-.chat-user {
-    margin-left: auto;
-    color: var(--white);
-    background: linear-gradient(135deg, var(--red-dark), var(--red));
-    border-bottom-right-radius: 4px;
-    box-shadow: 0 6px 18px rgba(225, 29, 46, 0.30);
-}
-
-.chat-user .chat-label { color: rgba(255, 255, 255, 0.8); }
-
-.chat-ai {
-    color: var(--ink);
-    background: var(--white);
-    border: 1px solid var(--red-border);
-    border-bottom-left-radius: 4px;
-    box-shadow: 0 4px 14px rgba(225, 29, 46, 0.08);
-}
-
-.chat-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 0.25rem;
-}
-
-/* ---------- 9. Loading animation ---------- */
+/* Analysis loader */
 .loader-wrap {
-    text-align: center;
-    padding: 1.5rem 0;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  padding: 34px 24px;
+  background: #171717;
+  border: 1px solid #393939;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
 }
-
 .loader {
-    width: 58px;
-    height: 58px;
-    margin: 0 auto 0.8rem;
-    border: 5px solid var(--red-border);
-    border-top-color: var(--red);
-    border-radius: 50%;
-    animation: spin 0.85s linear infinite;
-    box-shadow: 0 0 22px rgba(225, 29, 46, 0.35);
+  width: 46px; height: 46px;
+  border: 4px solid #422326;
+  border-top-color: var(--red);
+  border-right-color: #fff;
+  border-radius: 50%;
+  animation: spin  .85s linear infinite;
+}
+.loader-text { color: #eee; font-weight: 600; }
+
+/* AI answer + history */
+.response-card {
+  padding: 26px;
+  line-height: 1.75;
+  animation: card-enter .45s ease both;
+}
+.response-card p, .response-card ul, .response-card ol { max-width: 75ch; }
+.response-card table { display: block; max-width: 100%; overflow-x: auto; }
+.response-card strong { color: #fff; }
+.chat-label { margin-bottom: 9px; color: #aaa; font-size: .8rem; font-weight: 700; }
+.chat-user {
+  max-width: 68%;
+  margin: 0 0 12px auto;
+  padding: 13px 16px;
+  background: rgba(237,28,36,.12);
+  border: 1px solid rgba(237,28,36,.24);
+  border-radius: 16px 16px 4px 16px;
+}
+.chat-ai { margin-bottom: 22px; padding: 18px 20px; border-radius: 16px 16px 16px 4px; }
+
+/* Creator */
+.creator-card {
+  display: flex; align-items: center; gap: 26px;
+  padding: 26px;
+  background: linear-gradient(135deg, #1c1c1c, #111);
+  border: 1px solid #393939;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  animation: card-enter .5s ease both;
+}
+.creator-avatar, .creator-photo {
+  flex: none; width: 104px; height: 104px; border-radius: 50%;
+}
+.creator-avatar {
+  display: grid; place-items: center;
+  color: white; background: linear-gradient(145deg, #ed1c24, #8c0d14);
+  font-family: var(--display); font-size: 1.7rem; font-weight: 700;
+}
+.creator-photo {
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 4px var(--red), 0 10px 28px rgba(237,28,36,.22);
+}
+.creator-name { font-family: var(--display); font-size: 1.3rem; font-weight: 700; color: white; }
+.creator-role { color: #ccc; font-size: .94rem; }
+.creator-bio { max-width: 58ch; margin: 10px 0 16px; color: #ddd; }
+.creator-card a.creator-link {
+  display: inline-block; margin: 0 8px 8px 0; padding: 8px 14px;
+  color: white; border: 1px solid #444; border-radius: 999px;
+  font-size: .84rem; font-weight: 600; text-decoration: none;
+  transition: all .2s ease;
+}
+.creator-card a.creator-link:hover {
+  color: white; background: var(--red); border-color: var(--red);
 }
 
-.loader-text {
-    color: var(--red-dark);
-    font-weight: 500;
-    animation: pulse 1.6s ease-in-out infinite;
+
+/* Creator profile photo — responsive portrait with a restrained red glow. */
+.creator-photo {
+  display: block;
+  width: 112px;
+  height: 112px;
+  flex: 0 0 112px;
+  object-fit: cover;
+  object-position: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--red), 0 10px 30px rgba(237,28,36,.28);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.creator-photo:hover {
+  transform: scale(1.045);
+  box-shadow: 0 0 0 5px var(--red), 0 14px 38px rgba(237,28,36,.42);
 }
 
-@keyframes spin  { to { transform: rotate(360deg); } }
-@keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
-
-/* ---------- 10. Mobile layout ---------- */
-@media (max-width: 768px) {
-    .hero { padding: 2.2rem 1rem 2rem; border-radius: 22px; }
-    .hero-title   { font-size: 2.7rem; }
-    .hero-tagline { font-size: 0.95rem; }
-    .glass-card   { padding: 1rem; }
-    .chat-user, .chat-ai { max-width: 100%; }
+/* Motion — restrained, short and respectful of reduced-motion settings. */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes logo-pulse {
+  0%, 100% { box-shadow: 0 10px 34px rgba(237,28,36,.24); }
+  50% { box-shadow: 0 10px 42px rgba(237,28,36,.46); }
+}
+@media (max-width: 720px) {
+  .block-container { width: 100%; padding: 24px 16px 44px; }
+  .hero { padding: 38px 18px 34px; border-radius: 22px; }
+  .creator-card { flex-direction: column; align-items: flex-start; }
+  .chat-user { max-width: 92%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
 }
